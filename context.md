@@ -254,7 +254,7 @@ Full closeout: privateContext/deliverables/closeouts/2026-08-01-browser-agent-fa
 ## 2026-05-28 — Multi-Key Auth
 - `createApp({ apiKey })` and `({ agentSecret })` now accept string OR string[]; string form preserved for backwards compat with existing tests.
 - Bootstrap reads `BROWSER_AGENT_KEY` + optional `BROWSER_AGENT_KEY_ALT` from env. Same pattern for the agent secret pair.
-- Use case: alt Google account (`[personal email removed]`) runs the extension in a separate Chrome profile and authenticates with its own key. Keeps that profile's Google session warm and gives an independent revocation handle.
+- Use case: a second Google account runs the extension in a separate Chrome profile and authenticates with its own key. Keeps that profile's Google session warm and gives an independent revocation handle.
 - **Known limitation:** Relay does NOT partition `agentTabs` by which key heartbeated. Both keys see the union of tabs on `GET /agent/tabs`. Address only if a use case appears.
 - Full closeout: `privateContext/deliverables/closeouts/2026-05-28-browser-agent-multi-key.md`
 
