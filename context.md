@@ -2,6 +2,9 @@
 
 Last Updated: 2026-08-03 — v2.12.1 LIVE + validated against real bot protection (null result)
 
+## 2026-12-14 -- history rewritten
+- History was rewritten to remove a personal email address from old commits; the current files did not change. Clones made before 2026-12-14 should be reset to the new `master` (`git fetch && git reset --keep origin/master`), not merged.
+
 ## 2026-08-03 (phase 2) — validated against real bot protection: the instrument saturated
 - **Passive control passed outright.** `bot.sannysoft.com`: zero failed checks.
   `WebDriver (New): missing (passed)`, `WebDriver Advanced: passed`, `Chrome: present (passed)`,
