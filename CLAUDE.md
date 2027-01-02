@@ -303,6 +303,8 @@ a `true` there describes the CDP command window only, not idle browsing.
 
 Resolution order: `chromeTabId` -> relay `tabId` via the `internalToChrome` registry -> `url` substring match -> **error**. The active tab is used *only* when the caller named no target at all. Results echo `targetUrl` and `resolvedBy` (`registry` / `url` / `chromeTabId` / `activeTab`) so a wrong-tab hit is visible rather than silent.
 
+**Copy the whole tabId, suffix included.** From the CLI, an id cut at the dash still ran `eval` on the ACTIVE tab (`resolvedBy: activeTab`), so a script meant for one site ran on an unrelated page. Take the id with `jq -r .tabId`, never a digits regex, and start any script that types, clicks or submits with a `location.host` check that returns early on the wrong page. `eval` also does not await promises: an async script always answers `{}`, so read the page state in a second call.
+
 The relay also attaches `expectUrl` (the URL it last recorded for that tab id). The extension cross-checks it **by origin** at resolution *and* again immediately before `chrome.debugger.attach`, because a relay tab id lives in the page's `sessionStorage` and therefore **survives navigation** — an id captured on site A still resolves after that tab has moved to site B.
 
 **Why this matters (2026-07-30):** a `cdp-eval` given an explicit tab id returned the contents of a focused `myaccount.google.com` tab instead. Three bugs compounded:
